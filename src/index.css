@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-forest: var(--brand-primary, #183b32);
+  --color-forest-deep: var(--brand-primary-dark, #102922);
+  --color-ivory: var(--brand-surface, #f7f6f0);
+  --color-linen: var(--brand-surface-alt, #eeece3);
+  --color-sage: var(--brand-sage, #a7b5a0);
+  --color-gold: var(--brand-accent, #b69a62);
+  --color-gold-text: var(--brand-accent-text, #7a6332);
+  --color-charcoal: var(--brand-ink, #292d2b);
+  --color-muted: var(--brand-ink-muted, #525a55);
+  --color-rule: var(--brand-rule, #dddad0);
+}
+
+:root {
+  --brand-primary: #183b32;
+  --brand-primary-dark: #102922;
+  --brand-surface: #f7f6f0;
+  --brand-surface-alt: #eeece3;
+  --brand-sage: #a7b5a0;
+  --brand-accent: #b69a62;
+  --brand-accent-text: #7a6332;
+  --brand-ink: #292d2b;
+  --brand-ink-muted: #525a55;
+  --brand-rule: #dddad0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--brand-ink);
+    background-color: var(--brand-surface);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: rgba(24, 59, 50, 0.12);
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 2px;
+  }
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Hide native scrollbar on mobile horizontal filter strips while keeping scroll usable */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle editorial link underline animation */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after {
+  transform: scaleX(0.6);
+}
